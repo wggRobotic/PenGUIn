@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frontend/custom_provider.dart';
 import 'package:frontend/datamodells.dart';
 import 'package:frontend/storage/interface-specific-functions/geometry_msgs_interfaces.dart';
@@ -48,7 +48,7 @@ class RosbridgeConnector {
     final json = {
       "op": "publish",
       "topic": "penGUIn/start_single",
-      "type": "interface_package/msg/Single",
+      "type": "penguin_interface_package/msg/Single",
       "msg": {
         "cmd": cmd,
         "id": id
@@ -56,11 +56,11 @@ class RosbridgeConnector {
     };
     channel.sink.add(jsonEncode(json));
 
-    // Uppdate the UI
+    // Update the UI
     if (!context.mounted) return;
     context.read<NodeProvider>().runNode(id, true);
   }
-  void stopNode(BuildContext context, int id) async {
+  void stopNode(BuildContext context, int id, String cmd) async {
     // Make sure to connect with the server
     if (!isConnected) {
       if (!context.mounted) return;
@@ -74,8 +74,11 @@ class RosbridgeConnector {
     final json = {
       "op": "publish",
       "topic": "penGUIn/stop_single",
-      "type": "std_msgs/msg/Int32",
-      "msg": {"data": id}
+      "type": "penguin_interface_package/msg/Single",
+      "msg": {
+        "cmd": cmd,
+        "id": id
+      },
     };
     channel.sink.add(jsonEncode(json));
 

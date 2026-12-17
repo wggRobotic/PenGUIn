@@ -66,7 +66,8 @@ Inside this folder open the `nodes_config.json` file and edit it like this:
         "nodeName": "",             // Optional: The name of a node returned by `ros2 node list`, otherwise the executable name is used
         "description": "",          // Optional: A short description
         "documentationLink": "",    // Optional: A link to the official documentation
-        "customCMD": "",            // Optional: Set a custom cmd, default is `ros2 run <pkg> <exe>`
+        "customCMD": "",            // Optional: Set a custom command, default is `ros2 run <pkg> <exe>`
+        "customCancelCMD": "",      // Optional: Use a custom command to cancel a certain program, e.g. cancel a Docker Container
         "isSelected": false         // Optional: Whether it will be selected by default or not
     }
 ]
@@ -154,16 +155,13 @@ In order to fix this **reinstall the frontend** where you want it and copy the w
 ### How it works
 ##### Communication between the Robot and PenGUIn
 This is how the communication between your robot and the frontend works:
-```
-ros2 nodes
-|
-| DDS
-|
-WebSocket server (ROSbridge)
-|
-| JSON
-|
-Frontend
+```mermaid
+graph LR
+
+    A[ROS 2 Nodes] --> |DDS| B[ROSbridge]
+    B --> |JSON| C[Frontend]
+    C --> |JSON| B
+    B --> |DDS| A
 ```
 Further ressources:
 - [Running Rosbridge](https://wiki.ros.org/rosbridge_suite/Tutorials/RunningRosbridge#Running_Rosbridge)
@@ -172,12 +170,10 @@ Further ressources:
 
 ##### Camera image
 The camera image is streamed via RTSP. Therefore we us this ros2 package: https://github.com/wggRobotic/ros2-camera-stream-package. However this is basically how it works:
-```
-ros2-camera-stream-package
-|
-| RTSP Stream
-|
-PenGUIn (and MediaKit)
+```mermaid
+graph LR
+
+    A[Node publishing an image] --> |RTSP| B[PenGUIn]
 ```
 However, if you want to test this without using the package from above, try these CMD commands:
 ```

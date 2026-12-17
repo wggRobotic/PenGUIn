@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frontend/custom_provider.dart';
 import 'package:frontend/datamodells.dart';
 import 'package:frontend/storage/rosbridge_connector.dart';
@@ -40,7 +40,7 @@ class _ManageNodeButtonState extends State<ManageNodeButton> {
 
         // Start/Stop the node
         if(isRunning) {
-          connector.stopNode(context, position);
+          connector.stopNode(context, position, nodeList[position].customCancelCMD);
           setState(() {
             isRunning = false;
           });

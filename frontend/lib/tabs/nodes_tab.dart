@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frontend/custom_provider.dart';
 import 'package:frontend/datamodells.dart';
 import 'package:frontend/storage/rosbridge_connector.dart';
@@ -44,7 +44,7 @@ class _NodesTabState extends State<NodesTab> {
                 onPressed: () {
                   // Run or stop a node
                   if (node.isRunning) {
-                    connector.stopNode(context, index);
+                    connector.stopNode(context, index, node.customCancelCMD);
                   } else {
                     connector.startSingleNode(context, node.executableName, node.packageName, node.customCMD, index);
                   }

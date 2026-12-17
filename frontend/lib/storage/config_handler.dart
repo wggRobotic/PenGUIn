@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:frontend/custom_provider.dart';
 import 'package:frontend/datamodells.dart';
@@ -57,6 +57,7 @@ class NodesConfigHandler {
           description: (map["description"] as String?) ?? "-",
           documentationLink: (map['documentationLink'] as String?) ?? "",
           customCMD: (map["customCMD"] as String?) ?? "",
+          customCancelCMD: (map["customCancelCMD"] as String?) ?? "",
           isSelected: (map["isSelected"] == true) ? true : false,
         );
       }).toList();
